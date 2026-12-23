@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Myburgh Dental Studio (concept redesign)</title>
+<style>
+/* ===== Tokens ===== */
+:root{--deep:#0a3d27;--green:#0f6e3d;--mint:#e2efe4;--paper:#f7faf5;--brass:#c49a5a;--ink:#10261b;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Avenir Next","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:17px/1.65 var(--sans);color:var(--ink);background:var(--paper)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);line-height:1.08;font-weight:600;letter-spacing:-.015em}
+h1{font-size:clamp(2.7rem,6.4vw,5.4rem)}
+h2{font-size:clamp(2rem,4.2vw,3.4rem);margin-bottom:24px}
+h3{font-size:1.4rem}
+.wrap{width:min(1160px,100% - 40px);margin:auto}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-block;padding:14px 26px;border-radius:99px;border:2px solid var(--green);background:var(--green);color:#fff;font:600 1rem var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--deep)}
+.btn.ghost{background:none;color:var(--green)}
+.btn.ghost:hover{color:#fff;background:var(--green)}
+
+/* ===== Header ===== */
+.note{background:var(--brass);text-align:center;font-size:.82rem;font-weight:600;padding:6px 14px}
+header{position:sticky;top:0;z-index:5;background:rgba(247,250,245,.94);border-bottom:1px solid var(--mint)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{font:600 1.25rem var(--serif);color:var(--deep);text-decoration:none}
+nav{display:flex;gap:28px;align-items:center}
+nav a:not(.btn){text-decoration:none;background:linear-gradient(var(--brass),var(--brass)) 0 100%/0 2px no-repeat;transition:background-size .3s}
+nav a:not(.btn):hover{background-size:100% 2px}
+nav .btn{padding:9px 20px}
+#menu{display:none;background:none;border:0;font:600 1rem var(--sans);color:var(--deep)}
+
+/* ===== Hero + smile map ===== */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:64px 0 80px}
+.hero h1{color:var(--deep)}
+.hero p{max-width:30em;margin:24px 0 30px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.mouth{background:var(--deep);color:#fff;border-radius:320px 320px 32px 32px;padding:36px 20px 24px;text-align:center}
+.arch{position:relative;aspect-ratio:1.15;max-width:440px;margin:auto}
+.tooth{position:absolute;width:12%;height:14%;margin:-7% 0 0 -6%;border:0;border-radius:45% 45% 38% 38%;background:#fffdf4;cursor:pointer;rotate:var(--r);transition:scale .25s,background .25s,box-shadow .25s}
+.tooth:hover{scale:1.12}
+.tooth[aria-pressed=true]{background:var(--brass);scale:1.22;box-shadow:0 0 0 6px rgba(196,154,90,.3)}
+.say{position:absolute;inset:40% 17% 0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
+.say p{margin:0;font-size:.92rem;line-height:1.5}
+.say a{color:#f0d3a3;font-weight:600}
+.hint{font-size:.85rem;opacity:.75;margin-top:14px}
+
+/* ===== Facts ===== */
+.facts{background:var(--mint);padding:22px 0}
+.facts ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;font-weight:600;color:var(--deep)}
+
+section{padding:96px 0}
+/* ===== Services list ===== */
+.row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:24px;align-items:center;padding:26px 12px;border-top:1px solid #c9dccd;transition:background .25s,padding .25s}
+.row:hover{background:var(--mint);padding-inline:24px}
+.row a{font-weight:600;color:var(--green)}
+
+/* ===== Technology ===== */
+.tech{background:var(--deep);color:#eef6ef}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.duo article{border-top:2px solid var(--brass);padding-top:24px}
+.duo h3{margin-bottom:12px}
+.duo ul{padding-left:20px;margin-top:14px}
+.scan{height:90px;margin-bottom:24px;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.14) 18px 19px)}
+.scan::after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--brass);box-shadow:0 0 24px 8px rgba(196,154,90,.6);animation:sweep 3.5s ease-in-out infinite alternate}
+@keyframes sweep{to{left:calc(100% - 3px)}}
+
+/* ===== Dentist ===== */
+.about{display:grid;grid-template-columns:1fr 1.3fr;gap:64px}
+.about p{margin-bottom:18px}
+.path{list-style:none;padding:0;align-self:center}
+.path li{border-left:3px solid var(--green);padding:0 0 28px 22px;font-weight:600}
+.path li:last-child{border-left-style:dashed;padding-bottom:0}
+
+/* ===== Contact ===== */
+.contact{background:var(--mint)}
+.cols{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;padding:28px;border-radius:24px}
+label{font-weight:600;font-size:.9rem}
+.full{grid-column:1/-1}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #bcd0c0;border-radius:10px;background:var(--paper);font:1rem var(--sans);color:var(--ink)}
+address{font-style:normal}
+address p{margin-bottom:18px}
+footer{background:var(--deep);color:#dcebdf;padding:32px 0;font-size:.9rem}
+
+
+/* ===== Animation layer ===== */
+#progress{position:fixed;top:0;left:0;height:4px;width:100%;background:linear-gradient(90deg,#6ee7a8,#f0d3a3);transform-origin:0 0;transform:scaleX(0);z-index:9}
+.stage{position:relative;overflow:hidden;color:#eafff2;background:#041a10}
+.stage::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 30% 35%,#14854b99,transparent 32%),radial-gradient(circle at 70% 60%,#c49a5a66,transparent 28%),radial-gradient(circle at 60% 25%,#0e7c7399,transparent 30%);animation:aurora 14s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:rotate(25deg) scale(1.15)}}
+#fx{position:absolute;inset:0;width:100%;height:100%}
+.stage .hero{position:relative;min-height:calc(100vh - 110px)}
+.stage h1{color:#fff;perspective:600px}
+.word{display:inline-block;background:linear-gradient(100deg,#fff 40%,#f0d3a3 50%,#fff 60%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em;animation:rise .9s cubic-bezier(.2,1.4,.4,1) backwards,shine 5s linear infinite}
+@keyframes rise{from{opacity:0;transform:translateY(60px) rotateX(-80deg)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+.stage .ghost{color:#fff;border-color:#ffffff66}
+.stage .mouth{position:relative;background:#ffffff12;border:1px solid #ffffff30;box-shadow:0 30px 90px #0009,0 0 80px #2ecc7133;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s}
+.arch{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -12px}}
+.tooth{animation:drop .8s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes drop{from{opacity:0;translate:0 -90px}}
+.tooth[aria-pressed=true]::after{content:"";position:absolute;inset:-6px;border:2px solid #f0d3a3;border-radius:inherit;animation:ping 1.4s ease-out infinite}
+@keyframes ping{to{transform:scale(1.9);opacity:0}}
+.say>*{animation:pop .5s backwards}
+@keyframes pop{from{opacity:0;transform:scale(.8);filter:blur(6px)}}
+.facts{overflow:hidden;transform:rotate(-1.5deg) scale(1.03);background:var(--brass);position:relative}
+.facts .track{display:flex;width:max-content;animation:marquee 24s linear infinite}
+.facts ul{width:auto;flex-wrap:nowrap;white-space:nowrap;gap:56px;padding-right:56px;margin:0}
+.facts li::before{content:"✦ "}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.js .reveal{opacity:0;translate:0 50px;transition:opacity .8s,translate .8s cubic-bezier(.2,1,.3,1),background .25s,padding .25s}
+.js .reveal.in{opacity:1;translate:0 0}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,#fff6,transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover::after{left:130%}
+#pause{position:fixed;right:14px;bottom:14px;z-index:8;border:1px solid #fff5;background:#041a10dd;color:#fff;border-radius:99px;padding:8px 14px;font:600 .8rem var(--sans);cursor:pointer}
+.still *,.still *::before,.still *::after{animation-play-state:paused!important}
+
+/* ===== Mobile ===== */
+@media(max-width:860px){
+ .hero,.duo,.about,.cols{grid-template-columns:1fr}
+ .hero{padding-top:36px}
+ .row{grid-template-columns:1fr;gap:8px}
+ #menu{display:block}
+ nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--paper);padding:24px;border-bottom:1px solid var(--mint)}
+ nav.open{display:flex}
+}
+@media(max-width:520px){form{grid-template-columns:1fr;padding:20px}.say{inset:38% 15% 0}.say h3{font-size:1.05rem}.say p{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="note">Concept redesign — not affiliated with Myburgh Dental Studio</div>
+
+<div id="progress"></div>
+<button id="pause">Pause motion</button>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#top">Myburgh Dental Studio</a>
+  <button id="menu" aria-expanded="false">Menu</button>
+  <nav id="nav">
+   <a href="#services">Services</a><a href="#technology">Technology</a><a href="#about">About Dr. Myburgh</a><a href="#contact">Contact</a>
+   <a class="btn" href="#contact">Book a visit</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+ <div class="stage"><canvas id="fx" aria-hidden="true"></canvas>
+ <div class="wrap hero">
+  <div>
+   <h1>Your smile, centre stage in Strand.</h1>
+   <p>Dr. Piet Myburgh and team combine advanced digital dentistry with a personal touch, from routine check-ups to teeth whitening and Botox for jaw clenching.</p>
+   <div class="actions">
+    <a class="btn" href="#contact">Book an appointment</a>
+    <a class="btn ghost" href="tel:+27218508775">Call 021 850 8775</a>
+    <a class="btn ghost" id="wa" hidden>Message us on WhatsApp</a>
+   </div>
+  </div>
+  <div class="mouth">
+   <div class="arch" id="arch">
+    <div class="say" aria-live="polite"><h3 id="sName"></h3><p id="sText"></p><a href="#contact" id="sBook">Book this</a></div>
+   </div>
+   <p class="hint">Tap a tooth to explore our services</p>
+  </div>
+ </div>
+
+ </div>
+
+ <div class="facts"><ul class="wrap">
+  <li>Digital intraoral scanning</li><li>Most medical aids accepted</li><li>PayFlex interest-free payment plans</li><li>General, cosmetic and restorative dentistry</li>
+ </ul></div>
+
+ <section id="services"><div class="wrap">
+  <h2>Care tailored to your smile</h2>
+  <p style="margin-bottom:36px;max-width:36em">Every treatment plan starts with a conversation about what you actually need.</p>
+  <div id="list"></div>
+ </div></section>
+
+ <section id="technology" class="tech"><div class="wrap">
+  <h2>Advanced digital dentistry</h2>
+  <div class="duo">
+   <article><div class="scan" aria-hidden="true"></div>
+    <h3>No more messy impressions</h3>
+    <p>The Panda intraoral scanner creates highly accurate 3D digital impressions, reducing chair time and discomfort.</p>
+    <ul><li>Faster, more comfortable appointments</li><li>Greater precision for crowns, bridges and aligners</li><li>Instant collaboration with dental labs</li></ul>
+   </article>
+   <article><div class="scan" aria-hidden="true"></div>
+    <h3>Planmeca ProOne panoramic X-ray</h3>
+    <p>A complete, accurate view of your teeth and jaw in seconds, helping us catch hidden decay, root issues and problems between teeth early.</p>
+   </article>
+  </div>
+ </div></section>
+
+ <section id="about"><div class="wrap about">
+  <ul class="path">
+   <li>BChD, University of Pretoria</li>
+   <li>Community service in Reitz, Eastern Free State</li>
+   <li>PG Dip. Maxillofacial Radiology, University of Pretoria</li>
+   <li>PG Dip. Orthodontics, UWC (in progress)</li>
+  </ul>
+  <div>
+   <h2>Meet Dr. Piet Myburgh</h2>
+   <p>Dr. Myburgh earned his Bachelor of Dentistry at the University of Pretoria, then completed community service in Reitz. That early experience shaped his commitment to accessible, patient-first care.</p>
+   <p>He went on to complete a postgraduate diploma in maxillofacial radiological principles, and is now furthering his expertise in orthodontics.</p>
+  </div>
+ </div></section>
+
+ <section id="contact" class="contact"><div class="wrap">
+  <h2>Book a visit</h2>
+  <div class="cols">
+   <form id="form">
+    <label>Full name<input required autocomplete="name"></label>
+    <label>Phone number<input type="tel" required autocomplete="tel"></label>
+    <label class="full">Email<input type="email" required autocomplete="email"></label>
+    <label>What do you need?<select id="need"></select></label>
+    <label>Preferred date<input type="date" id="date"></label>
+    <label>Medical aid name (if applicable)<input></label>
+    <label>Membership number<input></label>
+    <label class="full">Anything else we should know?<textarea rows="3"></textarea></label>
+    <button class="btn full">Request appointment</button>
+    <p class="full" id="status" role="status">This is a demo form. Nothing is sent or saved.</p>
+   </form>
+   <address>
+    <h3 style="margin-bottom:18px">Myburgh Dental Studio Inc</h3>
+    <p>40 Broadway Boulevard, Strand, Cape Town, South Africa</p>
+    <p>Monday to Friday: 08:00–17:00<br>Saturday and Sunday: Closed</p>
+    <p><a href="tel:+27218508775">021 850 8775</a><br><a href="mailto:reception@myburghdentalstudio.co.za">reception@myburghdentalstudio.co.za</a></p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=40+Broadway+Boulevard+Strand">Get directions</a>
+   </address>
+  </div>
+ </div></section>
+</main>
+
+<footer><div class="wrap">Concept redesign — not affiliated with Myburgh Dental Studio. Portfolio piece only.</div></footer>
+
+<script>
+/* ===== Content: services from the existing site ===== */
+const services=[
+ ["Consultations","A thorough 30-minute assessment of teeth, gums and oral tissue, with digital X-rays when needed."],
+ ["Scaling & Polishing","Gentle ultrasonic plaque and tartar removal, kind to sensitive teeth."],
+ ["Orthodontics","Alignment and jaw-development treatment for children and adults."],
+ ["Fillings","Natural-looking tooth-coloured composite fillings that restore strength."],
+ ["Teeth Whitening","Fast in-chair whitening, or gradual custom take-home trays."],
+ ["Botox & Dermal Fillers","Aesthetic enhancement and relief from teeth grinding, jaw tension and headaches."]
+];
+/* Add the practice WhatsApp number (e.g. "27821234567") to show the button */
+const WHATSAPP="";
+const $=id=>document.getElementById(id);
+if(WHATSAPP){$("wa").href="https://wa.me/"+WHATSAPP;$("wa").hidden=false}
+
+/* ===== Smile map: one tooth per service, placed on an arch ===== */
+const teeth=services.map(([name],i)=>{
+ const a=Math.PI*(1-i/5), t=document.createElement("button");
+ t.className="tooth";t.setAttribute("aria-label",name);
+ t.style.left=50+42*Math.cos(a)+"%";
+ t.style.top=60-49*Math.sin(a)+"%";
+ t.style.setProperty("--r",(90-a*180/Math.PI)+"deg");
+ t.onclick=()=>pick(i);
+ $("arch").append(t);return t;
+});
+let current=0;
+function pick(i){
+ current=i;
+ teeth.forEach((t,n)=>t.setAttribute("aria-pressed",n===i));
+ [$("sName").textContent,$("sText").textContent]=services[i];
+}
+pick(0);
+
+/* ===== Service rows and form options ===== */
+services.forEach(([name,text],i)=>{
+ $("list").insertAdjacentHTML("beforeend",`<div class="row"><h3>${name}</h3><p>${text}</p><a href="#contact" data-i="${i}">Book this</a></div>`);
+ $("need").add(new Option(name));
+});
+/* "Book this" preselects the service in the form */
+document.addEventListener("click",e=>{
+ const link=e.target.closest("[data-i], #sBook");
+ if(link)$("need").selectedIndex=link.id==="sBook"?current:+link.dataset.i;
+});
+
+/* ===== Mobile menu ===== */
+function toggle(open){$("nav").classList.toggle("open",open);$("menu").setAttribute("aria-expanded",open)}
+$("menu").onclick=()=>toggle(!$("nav").classList.contains("open"));
+$("nav").onclick=e=>{if(e.target.tagName==="A")toggle(false)};
+
+/* ===== Demo form ===== */
+$("date").min=new Date().toLocaleDateString("en-CA");
+$("form").onsubmit=e=>{
+ e.preventDefault();e.target.reset();
+ $("status").textContent="Demo complete. On a live site this would reach reception. Nothing was sent.";
+};
+
+/* ===== Animation layer ===== */
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let paused=calm, touring=!calm;
+
+/* Headline: words flip up one by one */
+const h1=document.querySelector("h1");
+h1.innerHTML=h1.textContent.split(" ").map((w,i)=>`<span class="word" style="animation-delay:${i*.12}s,${i*.12}s">${w}</span>`).join(" ");
+teeth.forEach((t,i)=>t.style.animationDelay=.6+i*.12+"s");
+
+/* Smile tours itself until the visitor takes over */
+const mouth=document.querySelector(".mouth"), say=document.querySelector(".say");
+say.setAttribute("aria-live","off");
+function takeOver(){touring=false;say.setAttribute("aria-live","polite")}
+mouth.addEventListener("pointerdown",takeOver);mouth.addEventListener("focusin",takeOver);
+setInterval(()=>{
+ if(!touring||paused)return;
+ pick((current+1)%services.length);
+ [...say.children].forEach(el=>el.getAnimations().forEach(a=>{a.cancel();a.play()}));
+},2800);
+
+/* Sparkle field that scatters away from the pointer */
+const cv=$("fx"), cx=cv.getContext("2d"), mouse={x:-999,y:-999};
+let W,H,dots=[],seen=true;
+function size(){
+ W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
+ dots=Array.from({length:Math.min(110,W/11)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.6,v:Math.random()*.4+.15,p:Math.random()*6}));
+ draw(0);
+}
+function draw(time){
+ cx.clearRect(0,0,W,H);
+ for(const d of dots){
+  const dx=d.x-mouse.x,dy=d.y-mouse.y,far=Math.hypot(dx,dy);
+  if(far<130&&far>0){d.x+=dx/far*3;d.y+=dy/far*3;cx.strokeStyle="#f0d3a344";cx.beginPath();cx.moveTo(d.x,d.y);cx.lineTo(mouse.x,mouse.y);cx.stroke()}
+  d.y-=d.v;if(d.y<0){d.y=H;d.x=Math.random()*W}
+  const glow=.35+.65*Math.abs(Math.sin(time/700+d.p));
+  cx.fillStyle=`rgba(220,255,235,${glow})`;cx.beginPath();cx.arc(d.x,d.y,d.r*glow+.4,0,7);cx.fill();
+ }
+}
+function loop(t){if(!paused&&seen)draw(t);requestAnimationFrame(loop)}
+size();addEventListener("resize",size);requestAnimationFrame(loop);
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+
+/* Pointer: scatter sparkles and tilt the smile card */
+const stage=document.querySelector(".stage");
+stage.addEventListener("pointermove",e=>{
+ const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;
+ if(paused||e.pointerType!=="mouse")return;
+ mouth.style.setProperty("--ry",(e.clientX/innerWidth-.5)*14+"deg");
+ mouth.style.setProperty("--rx",(.5-e.clientY/innerHeight)*10+"deg");
+});
+stage.addEventListener("pointerleave",()=>{mouse.x=mouse.y=-999;mouth.style.cssText=""});
+
+/* Endless ticker */
+const ul=document.querySelector(".facts ul"),track=document.createElement("div");
+track.className="track";ul.before(track);track.append(ul);
+const copy=ul.cloneNode(true);copy.setAttribute("aria-hidden","true");track.append(copy);
+
+/* Scroll reveals and progress bar */
+if(!calm){
+ document.documentElement.classList.add("js");
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}));
+ document.querySelectorAll("section h2,.row,.duo article,.path li,.about p,form,address").forEach(el=>{el.classList.add("reveal");io.observe(el)});
+}
+addEventListener("scroll",()=>$("progress").style.transform=`scaleX(${scrollY/(document.body.scrollHeight-innerHeight)})`,{passive:true});
+
+/* Motion switch */
+function setMotion(){document.body.classList.toggle("still",paused);$("pause").textContent=paused?"Play motion":"Pause motion"}
+$("pause").onclick=()=>{paused=!paused;setMotion()};
+setMotion();
+</script>
+</body>
+</html>
