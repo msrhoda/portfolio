@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moegammad Saeed Rhoda — Portfolio</title>
+  <style>
+    /* ===== BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f7f5;
+      color: #1a2e1a;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      text-align: center;
+      padding: 3rem 0 2rem;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #2e7d32;
+      margin-bottom: 1rem;
+      background: #e8f5e9;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #1b5e20;
+      margin-bottom: 0.3rem;
+    }
+
+    .tagline {
+      color: #4c6b4c;
+      font-size: 1.05rem;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 12px rgba(46, 125, 50, 0.08);
+    }
+
+    h2 {
+      color: #2e7d32;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid #2e7d32;
+      padding-left: 0.6rem;
+    }
+
+    p {
+      color: #334433;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .skill {
+      background: #e8f5e9;
+      color: #1b5e20;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .contact-link {
+      display: inline-block;
+      background: #2e7d32;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .contact-link:hover {
+      background: #1b5e20;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 0;
+      color: #6b8f6b;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.7rem; }
+      .avatar { width: 110px; height: 110px; }
+      section { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <header>
+      <img class="avatar" src="profile.jpg" alt="Moegammad Saeed Rhoda" />
+      <h1>Moegammad Saeed Rhoda</h1>
+      <p class="tagline">Software Development Student · Aspiring Software Engineer · Freelancer</p>
+    </header>
+
+    <!-- ===== ABOUT ===== -->
+    <section>
+      <h2>About Me</h2>
+      <p>
+        I'm a 20-year-old software development student at CPUT, currently in my
+        third year. I'm working toward becoming a software engineer and freelancer
+        — building things that solve real problems.
+      </p>
+      <p style="margin-top: 1rem;">
+        I'm currently strengthening my skills in Java, networking, SQL, and
+        HTML/CSS, and I'm starting to take on small web projects to build a real
+        portfolio. I also have an interest in entrepreneurship and enjoy finding
+        practical ways to turn ideas into working products.
+      </p>
+      <p style="margin-top: 1rem;">
+        I'm direct, I like solving problems, and I'm building toward work I can be
+        proud of.
+      </p>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section>
+      <h2>Currently Learning</h2>
+      <div class="skills">
+        <span class="skill">Java</span>
+        <span class="skill">Networking</span>
+        <span class="skill">SQL</span>
+        <span class="skill">HTML &amp; CSS</span>
+        <span class="skill">Entrepreneurship</span>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section>
+      <h2>Projects</h2>
+      <ul style="margin-top: 0.5rem; padding-left: 1.2rem; color: #334433;">
+        <li>Personal portfolio site (HTML/CSS) — this page</li>
+        <li>Java ArrayList practice project (input handling + collections)</li>
+        <li>Currently building: small landing pages for local businesses</li>
+       <li>Concept redesign — Myburgh Dental Studio (HTML/CSS/JS) — modern layout, mobile responsive, interactive service explorer</li>
+</ul>
+    </section>
+     
+    <!-- ===== CONTACT ===== -->
+    <section>
+      <h2>Get In Touch</h2>
+      <p style="margin-bottom: 1rem;">Want to connect? Email me anytime.</p>
+      <a class="contact-link" href="mailto:Saeedrhoda96@gmail.com">Saeedrhoda96@gmail.com</a>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      &copy; 2026 Moegammad Saeed Rhoda
+    </footer>
+
+  </div>
+
+</body>
+</html>
